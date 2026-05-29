@@ -26,8 +26,39 @@ else()
     target_compile_options(sp_storage PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
+add_library(sp_query
+    src/query/ast.cpp
+    src/query/lexer.cpp
+    src/query/parser.cpp
+    src/query/json.cpp
+    src/query/eval.cpp
+    src/query/semantic.cpp
+    src/query/engine.cpp
+    src/query/rbac/crypto.cpp
+    src/query/rbac/jwt.cpp
+    src/query/rbac/auth_store.cpp
+)
+
+target_include_directories(sp_query PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+target_link_libraries(sp_query PUBLIC sp_storage)
+
+if(MSVC)
+    target_compile_options(sp_query PRIVATE /W4)
+else()
+    target_compile_options(sp_query PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
 add_executable(storage_demo tests/storage_demo.cpp)
 target_link_libraries(storage_demo PRIVATE sp_storage)
 
+add_executable(sp_dbms src/main.cpp)
+target_link_libraries(sp_dbms PRIVATE sp_query)
+
+add_executable(query_smoke tests/query_smoke.cpp)
+target_link_libraries(query_smoke PRIVATE sp_query)
+
 enable_testing()
 add_test(NAME storage_demo COMMAND storage_demo)
+add_test(NAME query_smoke COMMAND query_smoke)
