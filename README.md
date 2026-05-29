@@ -98,3 +98,56 @@ auto offsets = table->lookup_by_index("id", key);
 2. Для строковых литералов вызывать `StringPool::intern` перед `insert_row`
 3. Для `SELECT ... WHERE` по INDEXED-колонке — `lookup_by_index` / `lookup_range`
 4. После операций — `catalog.persist()` (или точечно `table->persist()`)
+
+---
+
+## Query Engine (парсер, executor, RBAC)
+
+Сборка (из корня репозитория):
+
+```bash
+mkdir -p build && cd build
+cmake ..
+cmake --build .
+./sp_dbms              # интерактивный режим
+./sp_dbms script.sql   # пакетный режим
+ctest                  # storage_demo + query_smoke
+```
+
+### Поддерживаемый SQL
+
+- Метаданные: `CREATE/DROP DATABASE`, `USE`
+- DDL: `CREATE TABLE` (`INT`/`STRING`, `NOT NULL`, `INDEXED`, `DEFAULT`)
+- DML: `INSERT ... VALUE (...)`, `UPDATE`, `DELETE`, `SELECT` (`*`, алиасы `AS`)
+- WHERE: `==`, `!=`, `<`, `>`, `<=`, `>=`, `BETWEEN`, `LIKE` (regex), `AND`/`OR`, скобки
+- Агрегаты: `SUM(col)`, `COUNT(col)`, `AVG(col)`
+- RBAC: `CREATE USER`, `CREATE GROUP`, `ADD USER ... TO GROUP`, `GRANT`/`REVOKE`, `SET DEFAULT ... FOR USER|GROUP`, `LOGIN`, `AUTH`, `LOGOUT`
+- Семантическая проверка: `include/query/semantic.hpp` (типы, столбцы, `INSERT` arity, `SELECT *` vs список)
+
+Успешный `SELECT` печатает **JSON-массив объектов**. Ошибки: `ERROR: <описание>`.
+
+### Пример сессии
+
+```sql
+CREATE USER admin PASSWORD "secret";
+LOGIN admin PASSWORD "secret";
+CREATE DATABASE school;
+USE school;
+GRANT READ ON school TO USER admin;
+GRANT WRITE ON school TO USER admin;
+GRANT CREATE_TABLE ON school TO USER admin;
+CREATE TABLE users (id INT INDEXED, name STRING NOT NULL);
+INSERT INTO users (id, name) VALUE (1, "Ann");
+SELECT * FROM users WHERE id == 1;
+```
+
+### Структура модуля
+
+| Путь | Назначение |
+|------|------------|
+| `include/query/lexer.hpp` | Лексер |
+| `include/query/parser.hpp` | Парсер AST |
+| `include/query/eval.hpp` | Вычисление WHERE |
+| `include/query/engine.hpp` | Executor + интеграция со storage |
+| `include/query/rbac/` | JWT, хэш паролей, ACL |
+| `include/query_engine.hpp` | Точка входа для других команд |

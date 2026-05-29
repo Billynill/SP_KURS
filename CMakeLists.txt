@@ -76,5 +76,12 @@ add_executable(sp_client src/client_main.cpp)
 target_link_libraries(sp_client PRIVATE sp_infra)
 sp_warnings(sp_client)
 
+add_executable(sp_dbms src/main.cpp)
+target_link_libraries(sp_dbms PRIVATE sp_query)
+
+add_executable(query_smoke tests/query_smoke.cpp)
+target_link_libraries(query_smoke PRIVATE sp_query)
+
 enable_testing()
 add_test(NAME storage_demo COMMAND storage_demo)
+add_test(NAME query_smoke COMMAND query_smoke)
