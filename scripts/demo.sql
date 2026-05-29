@@ -1,0 +1,13 @@
+CREATE USER admin PASSWORD "secret";
+LOGIN admin PASSWORD "secret";
+CREATE DATABASE school;
+USE school;
+GRANT READ ON school TO USER admin;
+GRANT WRITE ON school TO USER admin;
+GRANT CREATE_TABLE ON school TO USER admin;
+CREATE TABLE users (id INT INDEXED, name STRING NOT NULL, score INT DEFAULT 0);
+INSERT INTO users (id, name) VALUE (1, "Ann"), VALUE (2, "Bob");
+SELECT * FROM users;
+SELECT * FROM users WHERE id == 1;
+SELECT COUNT(id) AS total FROM users;
+SELECT name FROM users WHERE (name LIKE "^A") OR (id >= 2);

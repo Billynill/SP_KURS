@@ -33,6 +33,8 @@ public:
     std::vector<uint64_t> lookup_range(const std::string& column, const IndexKey& lo,
                                        const IndexKey& hi) const;
 
+    StorageResult scan_rows(std::vector<std::pair<uint64_t, std::vector<Value>>>& rows) const;
+
 private:
     std::filesystem::path dir_;
     TableSchema schema_;

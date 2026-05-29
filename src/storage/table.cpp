@@ -154,6 +154,10 @@ std::vector<uint64_t> Table::lookup_range(const std::string& column, const Index
     return it->second->search_range(lo, hi, pool_);
 }
 
+StorageResult Table::scan_rows(std::vector<std::pair<uint64_t, std::vector<Value>>>& rows) const {
+    return records_.scan_all(rows, pool_);
+}
+
 StorageResult Table::rebuild_indexes() {
     for (auto& [_, tree] : indexes_) tree = std::make_unique<BStarTree>();
     std::vector<std::pair<uint64_t, std::vector<Value>>> rows;
