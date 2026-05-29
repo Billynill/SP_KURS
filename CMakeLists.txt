@@ -5,6 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# --- Storage engine (existing module) ---
 add_library(sp_storage
     src/storage/types.cpp
     src/storage/string_pool.cpp
@@ -20,14 +21,60 @@ target_include_directories(sp_storage PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-if(MSVC)
-    target_compile_options(sp_storage PRIVATE /W4)
-else()
-    target_compile_options(sp_storage PRIVATE -Wall -Wextra -Wpedantic)
+# --- Infrastructure: networking, cluster, client-server, logging, telemetry ---
+add_library(sp_infra
+    src/common/safe.cpp
+    src/common/guid.cpp
+    src/common/protocol.cpp
+    src/net/socket.cpp
+    src/logging/access_log.cpp
+    src/telemetry/metrics.cpp
+    src/server/query_executor.cpp
+    src/server/async_jobs.cpp
+    src/server/request_handler.cpp
+    src/server/tcp_server.cpp
+    src/entrypoint/shard_router.cpp
+    src/entrypoint/heartbeat.cpp
+    src/entrypoint/entrypoint_handler.cpp
+    src/client/dbms_client.cpp
+)
+
+target_include_directories(sp_infra PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_link_libraries(sp_infra PUBLIC sp_storage)
+
+if(WIN32)
+    target_link_libraries(sp_infra PUBLIC ws2_32)
 endif()
+
+function(sp_warnings target)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W4)
+    else()
+        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+endfunction()
+
+sp_warnings(sp_storage)
+sp_warnings(sp_infra)
 
 add_executable(storage_demo tests/storage_demo.cpp)
 target_link_libraries(storage_demo PRIVATE sp_storage)
+sp_warnings(storage_demo)
+
+add_executable(sp_storage_node src/storage_main.cpp)
+target_link_libraries(sp_storage_node PRIVATE sp_infra)
+sp_warnings(sp_storage_node)
+
+add_executable(sp_entrypoint src/entrypoint_main.cpp)
+target_link_libraries(sp_entrypoint PRIVATE sp_infra)
+sp_warnings(sp_entrypoint)
+
+add_executable(sp_client src/client_main.cpp)
+target_link_libraries(sp_client PRIVATE sp_infra)
+sp_warnings(sp_client)
 
 enable_testing()
 add_test(NAME storage_demo COMMAND storage_demo)

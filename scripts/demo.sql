@@ -1,0 +1,4 @@
+PING;
+CREATE DATABASE school;
+USE school;
+METRICS;
