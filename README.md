@@ -11,6 +11,19 @@ cmake --build .
 ./storage_demo
 ```
 
+### Клиент–серверный кластер
+
+```bash
+cmake --build build
+./build/sp_storage_node --port 9101 --id storage-0 --data data/shard0 &
+./build/sp_storage_node --port 9102 --id storage-1 --data data/shard1 &
+./build/sp_entrypoint --port 9000
+./build/sp_client scripts/demo.sql    # пакетный режим
+./build/sp_client                     # интерактивный режим
+```
+
+Подробнее: [docs/INFRA.md](docs/INFRA.md).
+
 ## Иерархия на диске
 
 ```

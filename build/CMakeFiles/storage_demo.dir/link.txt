@@ -1,1 +1,0 @@
-/usr/bin/c++ -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/storage_demo.dir/tests/storage_demo.cpp.o -o storage_demo  libsp_storage.a

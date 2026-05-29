@@ -1,5 +1,0 @@
-/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/sp_storage.dir
-/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/storage_demo.dir
-/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/test.dir
-/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/edit_cache.dir
-/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/rebuild_cache.dir

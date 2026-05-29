@@ -1,2 +1,0 @@
-/usr/bin/ar qc libsp_storage.a CMakeFiles/sp_storage.dir/src/storage/types.cpp.o CMakeFiles/sp_storage.dir/src/storage/string_pool.cpp.o CMakeFiles/sp_storage.dir/src/storage/schema.cpp.o CMakeFiles/sp_storage.dir/src/storage/record_io.cpp.o CMakeFiles/sp_storage.dir/src/storage/bstar_tree.cpp.o CMakeFiles/sp_storage.dir/src/storage/table.cpp.o CMakeFiles/sp_storage.dir/src/storage/database.cpp.o CMakeFiles/sp_storage.dir/src/storage/system_catalog.cpp.o
-/usr/bin/ranlib libsp_storage.a
