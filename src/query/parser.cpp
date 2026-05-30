@@ -1,7 +1,16 @@
 #include "query/parser.hpp"
 
+#include <algorithm>
+#include <cctype>
+
 namespace sp::query {
 namespace {
+
+std::string upper_copy(std::string s) {
+    std::transform(s.begin(), s.end(), s.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
+    return s;
+}
 
 CompareOp token_to_cmp(TokenKind k) {
     switch (k) {
@@ -401,6 +410,24 @@ bool Parser::parse_permission(PermissionKind& out, std::string& error) {
             return true;
         }
     }
+    if (peek().kind == TokenKind::Identifier) {
+        const std::string id = upper_copy(peek().text);
+        if (id == "CREATE_TABLE") {
+            advance();
+            out = PermissionKind::CreateTable;
+            return true;
+        }
+        if (id == "DROP_TABLE") {
+            advance();
+            out = PermissionKind::DropTable;
+            return true;
+        }
+        if (id == "DROP_DATABASE") {
+            advance();
+            out = PermissionKind::DropDatabase;
+            return true;
+        }
+    }
     error = "unknown permission at line " + std::to_string(peek().line);
     return false;
 }
@@ -490,9 +517,7 @@ bool Parser::parse_statement(Statement& out, std::string& error) {
         return false;
     }
     if (match(TokenKind::KwAdd)) {
-        if (match(TokenKind::KwUser)) return parse_add_user_to_group(out, error);
-        error = "expected USER after ADD";
-        return false;
+        return parse_add_user_to_group(out, error);
     }
     error = "unknown statement at line " + std::to_string(peek().line);
     return false;

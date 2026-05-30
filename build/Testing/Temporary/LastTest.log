@@ -1,0 +1,35 @@
+Start testing: May 29 23:33 PDT
+----------------------------------------------------------
+1/2 Testing: storage_demo
+1/2 Test: storage_demo
+Command: "/Users/ravezov/Desktop/Projects/sp/build/storage_demo"
+Directory: /Users/ravezov/Desktop/Projects/sp/build
+"storage_demo" start time: May 29 23:33 PDT
+Output:
+----------------------------------------------------------
+storage_demo OK
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"storage_demo" end time: May 29 23:33 PDT
+"storage_demo" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: query_smoke
+2/2 Test: query_smoke
+Command: "/Users/ravezov/Desktop/Projects/sp/build/query_smoke"
+Directory: /Users/ravezov/Desktop/Projects/sp/build
+"query_smoke" start time: May 29 23:33 PDT
+Output:
+----------------------------------------------------------
+query_smoke OK
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"query_smoke" end time: May 29 23:33 PDT
+"query_smoke" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: May 29 23:33 PDT

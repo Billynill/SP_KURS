@@ -1,5 +1,6 @@
 #pragma once
 
+#include "storage/string_pool.hpp"
 #include "storage/types.hpp"
 
 #include <map>

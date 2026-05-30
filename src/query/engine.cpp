@@ -133,6 +133,11 @@ bool QueryEngine::authorize(const Statement& stmt, std::string& error) const {
         stmt.kind == Statement::Kind::Revoke || stmt.kind == Statement::Kind::SetDefault) {
         return true;
     }
+    // CREATE DATABASE: право DROP_DATABASE выдаётся на имя ещё не существующей БД — после LOGIN
+    // достаточно аутентификации; DROP DATABASE по-прежнему требует grant.
+    if (stmt.kind == Statement::Kind::CreateDatabase) {
+        return static_cast<bool>(session_user_);
+    }
     std::string db_name = ctx.database;
     if (db_name.empty() && catalog_.active_database())
         db_name = catalog_.active_database()->path().filename().string();

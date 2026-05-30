@@ -58,6 +58,29 @@ function(sp_warnings target)
 endfunction()
 
 sp_warnings(sp_storage)
+
+# --- Query engine: lexer, parser, executor, RBAC ---
+add_library(sp_query
+    src/query/ast.cpp
+    src/query/lexer.cpp
+    src/query/parser.cpp
+    src/query/semantic.cpp
+    src/query/eval.cpp
+    src/query/json.cpp
+    src/query/engine.cpp
+    src/query/rbac/crypto.cpp
+    src/query/rbac/jwt.cpp
+    src/query/rbac/auth_store.cpp
+)
+
+target_include_directories(sp_query PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_link_libraries(sp_query PUBLIC sp_storage)
+sp_warnings(sp_query)
+
+target_link_libraries(sp_infra PUBLIC sp_query)
 sp_warnings(sp_infra)
 
 add_executable(storage_demo tests/storage_demo.cpp)
@@ -78,9 +101,11 @@ sp_warnings(sp_client)
 
 add_executable(sp_dbms src/main.cpp)
 target_link_libraries(sp_dbms PRIVATE sp_query)
+sp_warnings(sp_dbms)
 
 add_executable(query_smoke tests/query_smoke.cpp)
 target_link_libraries(query_smoke PRIVATE sp_query)
+sp_warnings(query_smoke)
 
 enable_testing()
 add_test(NAME storage_demo COMMAND storage_demo)

@@ -14,6 +14,7 @@ int main() {
     auto r = engine.execute_script(R"(
 CREATE USER admin PASSWORD "secret";
 LOGIN admin PASSWORD "secret";
+GRANT DROP_DATABASE ON school TO USER admin;
 CREATE DATABASE school;
 USE school;
 GRANT READ ON school TO USER admin;

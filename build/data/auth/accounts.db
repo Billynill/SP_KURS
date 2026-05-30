@@ -1,0 +1,5 @@
+USER admin d1f2076f53fb1234e2d54cae1dfad464 d943f67be8e8c8c7a72ffb9eac0aff74ad239b62cac84f10a3fc601c3555ab9a
+GRANT school U:admin READ
+GRANT school U:admin WRITE
+GRANT school U:admin CREATE_TABLE
+GRANT school U:admin DROP_DATABASE

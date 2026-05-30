@@ -1,6 +1,7 @@
 #pragma once
 
 #include "query/ast.hpp"
+#include "storage/bstar_tree.hpp"
 #include "storage/schema.hpp"
 #include "storage/string_pool.hpp"
 #include "storage/types.hpp"
@@ -27,7 +28,7 @@ struct IndexHint {
 };
 
 EvalValue literal_to_eval(const Literal& lit, const sp::storage::TableSchema& schema,
-                         sp::storage::StringPool& pool, std::string& error);
+                         const sp::storage::StringPool& pool, std::string& error);
 
 bool eval_expr(const Expr& expr, const std::vector<sp::storage::Value>& row,
                const sp::storage::TableSchema& schema, const sp::storage::StringPool& pool,

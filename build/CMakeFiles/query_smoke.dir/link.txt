@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/query_smoke.dir/tests/query_smoke.cpp.o -o query_smoke  libsp_query.a libsp_storage.a

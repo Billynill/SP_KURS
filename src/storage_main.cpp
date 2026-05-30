@@ -49,6 +49,8 @@ int main(int argc, char** argv) {
 
             const StorageConfig cfg = parse_args(argc, argv);
             std::filesystem::create_directories(cfg.data_root);
+            std::filesystem::create_directories(cfg.data_root / "databases");
+            std::filesystem::create_directories(cfg.data_root / "auth");
 
             auto handler = std::make_shared<sp::server::RequestHandler>(
                 cfg.node_id, cfg.data_root.string(), cfg.access_log);

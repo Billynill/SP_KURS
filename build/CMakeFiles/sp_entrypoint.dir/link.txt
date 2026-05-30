@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/sp_entrypoint.dir/src/entrypoint_main.cpp.o -o sp_entrypoint  libsp_infra.a libsp_query.a libsp_storage.a

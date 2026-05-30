@@ -1,0 +1,12 @@
+/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/sp_storage.dir
+/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/sp_infra.dir
+/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/sp_query.dir
+/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/storage_demo.dir
+/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/sp_storage_node.dir
+/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/sp_entrypoint.dir
+/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/sp_client.dir
+/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/sp_dbms.dir
+/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/query_smoke.dir
+/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/test.dir
+/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/edit_cache.dir
+/Users/ravezov/Desktop/Projects/sp/build/CMakeFiles/rebuild_cache.dir

@@ -46,9 +46,9 @@ std::optional<JwtClaims> JwtService::verify(const std::string& token, std::strin
     const std::string signing_input = token.substr(0, dot2);
     const std::string sig_part = token.substr(dot2 + 1);
     const auto expected = hmac_sha256(secret_, signing_input);
-    const auto got = base64url_decode(sig_part);
-    if (got.size() != expected.size() ||
-        !std::equal(got.begin(), got.end(), expected.begin())) {
+    const std::string expected_sig =
+        base64url_encode(std::vector<uint8_t>(expected.begin(), expected.end()));
+    if (expected_sig != sig_part) {
         error = "invalid signature";
         return std::nullopt;
     }

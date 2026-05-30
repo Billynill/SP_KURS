@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsp_query.a CMakeFiles/sp_query.dir/src/query/ast.cpp.o CMakeFiles/sp_query.dir/src/query/lexer.cpp.o CMakeFiles/sp_query.dir/src/query/parser.cpp.o CMakeFiles/sp_query.dir/src/query/semantic.cpp.o CMakeFiles/sp_query.dir/src/query/eval.cpp.o CMakeFiles/sp_query.dir/src/query/json.cpp.o CMakeFiles/sp_query.dir/src/query/engine.cpp.o CMakeFiles/sp_query.dir/src/query/rbac/crypto.cpp.o CMakeFiles/sp_query.dir/src/query/rbac/jwt.cpp.o CMakeFiles/sp_query.dir/src/query/rbac/auth_store.cpp.o
+/usr/bin/ranlib libsp_query.a

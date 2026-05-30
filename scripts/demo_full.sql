@@ -1,0 +1,12 @@
+CREATE USER admin PASSWORD "secret";
+LOGIN admin PASSWORD "secret";
+GRANT DROP_DATABASE ON school TO USER admin;
+CREATE DATABASE school;
+USE school;
+GRANT READ ON school TO USER admin;
+GRANT WRITE ON school TO USER admin;
+GRANT CREATE_TABLE ON school TO USER admin;
+CREATE TABLE users (id INT INDEXED, name STRING NOT NULL);
+INSERT INTO users (id, name) VALUE (1, "Ann"), VALUE (2, "Bob");
+SELECT * FROM users WHERE id == 1;
+SELECT COUNT(id) AS cnt FROM users;

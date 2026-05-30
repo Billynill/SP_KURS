@@ -119,7 +119,7 @@ bool try_between_index(const Expr& expr, const sp::storage::TableSchema& schema,
 }  // namespace
 
 EvalValue literal_to_eval(const Literal& lit, const sp::storage::TableSchema& schema,
-                          sp::storage::StringPool& pool, std::string& error) {
+                          const sp::storage::StringPool& pool, std::string& error) {
     (void)schema;
     EvalValue ev;
     if (lit.is_null) return ev;
