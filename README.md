@@ -1,0 +1,87 @@
+# SP DBMS — Storage Engine (B\*-tree)
+
+Модуль физического хранения для курсовой по системному программированию (вариант **B\*-tree**).
+
+## Сборка
+
+```bash
+mkdir -p build && cd build
+cmake ..
+cmake --build .
+./storage_demo
+```
+
+## Иерархия на диске
+
+```
+<root>/
+  <database_name>/
+    strings.pool          # string interning (один пул на БД)
+    tables/
+      <table_name>/
+        schema.bin        # схема (типы, NOT NULL, INDEXED, DEFAULT)
+        rows.bin          # записи (без дублирования в индексе)
+        index_<col>.bstar # B*-дерево: ключ → offset в rows.bin
+```
+
+## API для команды (парсер / executor)
+
+Подключение: `#include "storage_engine.hpp"`, линковка с `sp_storage`.
+
+| Компонент | Назначение |
+|-----------|------------|
+| `SystemCatalog` | CREATE/DROP/USE database |
+| `Database` | CREATE/DROP table, общий `StringPool` |
+| `Table` | INSERT/UPDATE/DELETE/GET, поиск по индексу |
+| `BStarTree` | B\*-индекс (ключ + offset) |
+
+### Пример вставки
+
+```cpp
+sp::storage::SystemCatalog catalog("/path/to/data");
+catalog.create_database("school");
+catalog.use_database("school");
+
+sp::storage::TableSchema schema;
+schema.table_name = "users";
+schema.columns = {
+    {"id", sp::storage::ColumnType::Int, sp::storage::ColumnModifier::Indexed, std::nullopt},
+    {"email", sp::storage::ColumnType::String, sp::storage::ColumnModifier::Indexed, std::nullopt},
+    {"role", sp::storage::ColumnType::String, sp::storage::ColumnModifier::HasDefault,
+     sp::storage::Value::make_string_ref(0)}, // ref задаётся после intern
+};
+
+catalog.active_database()->create_table(schema);
+auto* t = catalog.active_database()->get_table("users");
+
+uint32_t email = t->string_pool().intern("a@b.c");
+sp::storage::RowHandle h;
+t->insert_row({sp::storage::Value::make_int(1), sp::storage::Value::make_string_ref(email),
+               sp::storage::Value::make_null()}, h); // NULL → DEFAULT для role
+```
+
+### Поиск по индексу
+
+```cpp
+auto key = sp::storage::IndexKey::from_value(sp::storage::Value::make_int(1),
+                                             sp::storage::ColumnType::Int);
+auto offsets = table->lookup_by_index("id", key);
+```
+
+## Реализованные требования
+
+- Двухуровневая иерархия: система → БД → таблицы → записи в файлах
+- **B\*-tree**: заполнение узлов ≥ 2/3, при переполнении — перераспределение с соседом, затем split
+- **INDEXED**: уникальность, NOT NULL, автоиндекс на диске
+- Индекс хранит только ключ и `offset` (без копии записи)
+- **String interning**: `StringPool` на уровне БД, в записях — `uint32_t` ref
+- **DEFAULT**: модификатор в схеме, подстановка при INSERT с пропущенным полем
+
+## Интеграция
+
+Слой SQL (парсер/executor) должен:
+
+1. При `CREATE TABLE` собрать `TableSchema` и вызвать `Database::create_table`
+2. Для строковых литералов вызывать `StringPool::intern` перед `insert_row`
+3. Для `SELECT ... WHERE` по INDEXED-колонке — `lookup_by_index` / `lookup_range`
+4. После операций — `catalog.persist()` (или точечно `table->persist()`)
